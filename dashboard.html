@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Odyssey Dashboard v56 — Juan Castro</title>
+<title>Odyssey Dashboard v57 — Juan Castro</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -947,7 +947,7 @@
     <div class="body">
       <strong>16.3 kg (6 Nov) → 14.6 kg (29 Nov): −1.7 kg en 23 días.</strong> Eso es <strong>0,52 kg por semana</strong>, por encima de los 0,44 que se habían estimado.<br><br>
       El peso tocó <strong>80.8 kg</strong>, mínimo del registro, y la grasa también marcó su mínimo. El rebote del 30 Nov (82.3 / 15.4) es agua, no grasa: en 24 horas no se recupera casi un kilo de tejido adiposo.<br><br>
-      <strong>El checkpoint del 9 Dic (≤14.2 kg) va camino de cumplirse.</strong> A este ritmo deberías llegar por debajo.
+      <strong>Corrección con la serie completa:</strong> proyectando con TODO noviembre (regresión, −0,26 kg por semana) el 9 Dic llegas a ~<strong>15.0 kg</strong>, no a 14.2. La meta se corre a <strong>finales de diciembre</strong>. Los 0,5 kg/semana eran la mejor racha, no el ritmo sostenido.
     </div>
   </div>
 
@@ -972,7 +972,7 @@
   <div class="rec-card info">
     <div class="title">Qué vigilo hasta el 9 Dic</div>
     <div class="body">
-      • <strong>Grasa:</strong> debe cerrar en <strong>14.2 kg o menos</strong> el 9 Dic. Va camino; si se estanca, no aprietes más el déficit — revisa la proteína.<br>
+      • <strong>Grasa:</strong> proyección a 31 Dic: <strong>~14.1 kg (17,5%)</strong>. El 9 Dic estará cerca de 15.0, no de 14.2: el checkpoint se corre a fin de mes.<br>
       • <strong>Músculo:</strong> si baja de <strong>61.5</strong>, el déficit va demasiado rápido y hay que recortarlo, no aumentarlo.<br>
       • <strong>Fuerza:</strong> dos sesiones por semana. Es la variable que protege el músculo y hoy es la que falta.<br>
       • <strong>Sueño:</strong> ≥7 h. Solo hubo registro en 3 de las últimas 6 noches y el HRV cayó de 53 a 43 con el sueño.
@@ -1047,113 +1047,142 @@
   <div class="rec-card" style="border-left-color:var(--cyan);">
     <div class="title"> PROYECCIÓN 12 SEMANAS — GRASA ▼ · MÚSCULO ▲ (basado en tu respuesta real al entrenamiento)</div>
     <div class="body">
-      <svg viewBox="0 0 720 300" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" style="width:100%;height:auto;background:var(--surface);border-radius:10px;">
-        <!-- Leyenda -->
-        <g font-size="7.5" font-weight="500">
-          <line x1="50" y1="13" x2="70" y2="13" stroke="#c9f284" stroke-width="1.6" stroke-linecap="round"/>
-          <text x="75" y="16" fill="#c9f284">PESO</text>
-          <line x1="117" y1="13" x2="137" y2="13" stroke="#e0555e" stroke-width="1.6" stroke-linecap="round"/>
-          <text x="142" y="16" fill="#e0555e">GRASA</text>
-          <line x1="190" y1="13" x2="210" y2="13" stroke="#d6e8c9" stroke-width="1.6" stroke-linecap="round"/>
-          <text x="215" y="16" fill="#d6e8c9">MÚSCULO</text>
-          <line x1="272" y1="13" x2="292" y2="13" stroke="#64805c" stroke-width="0.9" stroke-dasharray="3,3"/>
-          <text x="297" y="16" fill="#64805c">PROYECCIÓN</text>
-          <text x="700" y="16" text-anchor="end" font-size="7" fill="#64805c">sólido = real · punteado = proyección</text>
-        </g>
-        <!-- Targets -->
-        <line x1="50" y1="244" x2="700" y2="244" stroke="#c9f284" stroke-width="0.7" stroke-dasharray="5,4"/>
-        <text x="54" y="241" font-size="7" fill="#c9f284">PESO 77.0 →</text>
-        <line x1="50" y1="225.7" x2="700" y2="225.7" stroke="#e0555e" stroke-width="0.7" stroke-dasharray="5,4"/>
-        <text x="54" y="222.7" font-size="7" fill="#e0555e">GRASA 14.5% →</text>
-        <line x1="50" y1="110" x2="700" y2="110" stroke="#d6e8c9" stroke-width="0.7" stroke-dasharray="5,4"/>
-        <text x="54" y="107" font-size="7" fill="#d6e8c9">MÚSCULO 63.0 →</text>
-        <!-- PROYECCIÓN (fina, punteada) -->
-        <polyline points="50.0,45.6 104.2,68.0 158.3,90.4 212.5,112.8 266.7,135.2 320.8,154.4 375.0,173.6 429.2,192.8 483.3,208.8 537.5,221.6 591.7,231.2 645.8,234.4 700.0,237.6" fill="none" stroke="#c9f284" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.7"/>
-        <polyline points="50.0,50.9 104.2,71.4 158.3,92.0 212.5,112.6 266.7,133.1 320.8,150.3 375.0,167.4 429.2,181.1 483.3,194.9 537.5,205.1 591.7,215.4 645.8,222.3 700.0,225.7" fill="none" stroke="#e0555e" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.7"/>
-        <polyline points="50.0,146.0 104.2,158.0 158.3,170.0 212.5,164.0 266.7,152.0 320.8,140.0 375.0,134.0 429.2,128.0 483.3,122.0 537.5,116.0 591.7,110.0 645.8,104.0 700.0,98.0" fill="none" stroke="#d6e8c9" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.7"/>
-        <!-- REAL (gruesa, sólida) — se actualiza cada semana con datos de báscula/Garmin -->
-        <!-- Semana 0 (24 Ago): 83.2 / 19.6 / 62.4 — punto de partida -->
-        <!-- Semana 1 (2 Sep): 83.3 / 19.3 / 62.6 — real vs proyección 82.5/19.0/62.2 (atrasado) -->
-        <!-- Semana 1.9 (6 Sep): 82.9 / 19.2 / 62.5 — real vs proyección ~81.9/18.9/62.3 (atraso ~1 kg) -->
-        <!-- Semana 2.1 (8 Sep): 83.6 / 19.3 / 63.0 — músculo PICO 63.0, rebote post-Rucking -->
-        <!-- Semana 2.4 (10 Sep): 83.0 / 18.8 / 62.8 — grasa reanudó caída tras natación -->
-        <!-- Semana 2.6 (11 Sep): 83.0 / 18.8 / 62.8 — plano (3 días congelada), HRV 34 -->
-        <!-- Semana 3.3 (16 Sep): 82.7 / 19.1 / 62.4 — músculo -0.4, grasa +0.2 (sin estímulo 7 días) -->
-        <!-- Semana 3.4 (17 Sep): 83.0 / 19.3 / 62.5 — grasa 15.6->16.0 kg en 6 días, reinicio mié 16 -->
-        <!-- Semana 4.3 (23 Sep): 83.1 / 19.0 / 62.9 — recomposición POSITIVA con fuerza (grasa -0.2, músculo +0.4) -->
-        <!-- 30 Sep: 83.1 / 18.9 / 62.9 — la franja plana de grasa se confirma (15.5-16.1 kg) -->
-        <!-- Semana 6.2 (6 Oct): 82.5 / 19.0 / 62.4 — peso mínimo del ciclo, pero grasa SIN bajar: el déficit no aparece -->
-        <polyline points="50.0,45.6 119.6,42.4 150.6,55.2 166.1,32.8 173.8,52.0 189.3,52.0 228.0,61.6 235.7,52.0 282.1,48.8 336.3,48.8 382.7,68.0 460.1,48.8 491.1,42.4 537.5,32.8 599.4,58.4 653.6,64.8 661.3,80.8 700.0,52.0" fill="none" stroke="#c9f284" stroke-width="1.6" stroke-linecap="round"/>
-        <polyline points="50.0,50.9 119.6,61.1 150.6,64.6 166.1,61.1 173.8,78.3 189.3,78.3 228.0,68.0 235.7,61.1 282.1,71.4 336.3,74.9 382.7,71.4 460.1,61.1 491.1,64.6 537.5,40.6 599.4,57.7 653.6,64.6 661.3,88.6 700.0,64.6" fill="none" stroke="#e0555e" stroke-width="1.6" stroke-linecap="round"/>
-        <polyline points="50.0,146.0 119.6,134.0 150.6,140.0 166.1,110.0 173.8,122.0 189.3,122.0 228.0,146.0 235.7,140.0 282.1,116.0 336.3,116.0 382.7,146.0 460.1,140.0 491.1,122.0 537.5,140.0 599.4,158.0 653.6,152.0 661.3,146.0 700.0,134.0" fill="none" stroke="#d6e8c9" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="50" cy="45.6" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="50" cy="50.9" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="50" cy="146.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="119.6" cy="42.4" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="119.6" cy="61.1" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="119.6" cy="134.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="150.6" cy="55.2" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="150.6" cy="64.6" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="150.6" cy="140.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="166.1" cy="32.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="166.1" cy="61.1" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="166.1" cy="110.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="173.8" cy="52.0" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="173.8" cy="78.3" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="173.8" cy="122.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="189.3" cy="52.0" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="189.3" cy="78.3" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="189.3" cy="122.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="228.0" cy="61.6" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="228.0" cy="68.0" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="228.0" cy="146.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="235.7" cy="52.0" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="235.7" cy="61.1" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="235.7" cy="140.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="282.1" cy="48.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="282.1" cy="71.4" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="282.1" cy="116.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="336.3" cy="48.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="336.3" cy="74.9" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="336.3" cy="116.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <circle cx="382.7" cy="68.0" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="382.7" cy="71.4" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="382.7" cy="146.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-        <text x="460.1" y="82" text-anchor="middle" font-size="7.5" fill="#c9f284" font-weight="600">16 Nov (meta)</text>
-        <!-- Ejes de fecha -->
-        <text x="50" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">24 Ago</text><text x="158" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">7 Sep</text><text x="267" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">21 Sep</text><text x="375" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">5 Oct</text><text x="483" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">19 Oct</text><text x="592" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">2 Nov</text><text x="700" y="282" text-anchor="middle" font-size="7.5" fill="#64805c">16 Nov</text>
-        <!-- Títulos (arriba-derecha, zona libre) -->
-        <text x="700" y="36" text-anchor="end" font-size="7.5" font-weight="700" fill="#c9f284">PESO 83.2 → 77.2 kg</text>
-        <text x="700" y="48" text-anchor="end" font-size="7.5" font-weight="700" fill="#e0555e">GRASA 19.6 → 14.5%</text>
-        <text x="700" y="60" text-anchor="end" font-size="7.5" font-weight="700" fill="#d6e8c9">MÚSCULO 62.4 → 63.2 kg</text>
-      
-        <circle cx="460.1" cy="48.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="460.1" cy="61.1" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="460.1" cy="140.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-      
-        <circle cx="491.1" cy="42.4" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="491.1" cy="64.6" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="491.1" cy="122.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-      
-        <circle cx="537.5" cy="32.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="537.5" cy="40.6" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="537.5" cy="140.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-      
-        <circle cx="599.4" cy="58.4" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="599.4" cy="57.7" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="599.4" cy="158.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-      
-        <circle cx="653.6" cy="64.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="653.6" cy="64.6" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="653.6" cy="152.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-      
-        <circle cx="661.3" cy="80.8" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="661.3" cy="88.6" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="661.3" cy="146.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
-      
-        <circle cx="700.0" cy="52.0" r="2.6" fill="#c9f284" stroke="#050a07" stroke-width="1"/>
-        <circle cx="700.0" cy="64.6" r="2.6" fill="#e0555e" stroke="#050a07" stroke-width="1"/>
-        <circle cx="700.0" cy="134.0" r="2.6" fill="#d6e8c9" stroke="#050a07" stroke-width="1"/>
+            <svg viewBox="0 0 1180 300" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" style="width:100%;height:auto;">
+        <line x1="50" y1="13" x2="70" y2="13" stroke="#c9f284" stroke-width="2"/><text x="75" y="16" font-size="8" fill="#c9f284" font-weight="600">PESO</text>
+        <line x1="117" y1="13" x2="137" y2="13" stroke="#e0555e" stroke-width="2"/><text x="142" y="16" font-size="8" fill="#e0555e" font-weight="600">GRASA</text>
+        <line x1="190" y1="13" x2="210" y2="13" stroke="#d6e8c9" stroke-width="2"/><text x="215" y="16" font-size="8" fill="#d6e8c9" font-weight="600">MÚSCULO</text>
+        <line x1="272" y1="13" x2="292" y2="13" stroke="#64805c" stroke-width="1" stroke-dasharray="3,3"/><text x="297" y="16" font-size="8" fill="#64805c" font-weight="600">PROYECCIÓN</text>
+        <text x="1160" y="16" text-anchor="end" font-size="7" fill="#64805c">sólido = real · punteado = proyección · 31 Dic</text>
+        <line x1="50" y1="244.0" x2="1160" y2="244.0" stroke="#c9f284" stroke-width="0.7" opacity="0.45" stroke-dasharray="1,4"/>
+        <line x1="50" y1="225.7" x2="1160" y2="225.7" stroke="#e0555e" stroke-width="0.7" opacity="0.45" stroke-dasharray="1,4"/>
+        <line x1="50" y1="110.0" x2="1160" y2="110.0" stroke="#d6e8c9" stroke-width="0.7" opacity="0.45" stroke-dasharray="1,4"/>
+        <text x="54" y="247.0" font-size="7.5" fill="#c9f284">PESO 77.0 →</text>
+        <text x="54" y="228.7" font-size="7.5" fill="#e0555e">GRASA 14.5% →</text>
+        <text x="54" y="113.0" font-size="7.5" fill="#d6e8c9">MÚSCULO 63.0 →</text>
+        <polyline points="50.0,45.6 118.8,42.4 161.9,55.2 179.1,32.8 179.1,52.0 204.9,52.0 247.9,61.6 247.9,52.0 299.5,48.8 359.8,48.8 411.4,68.0 497.4,48.8 540.5,42.4 592.1,32.8 652.3,58.4 721.2,64.8 721.2,80.8 772.8,52.0 781.4,58.4 790.0,93.6 798.6,87.2 807.2,87.2 815.8,80.8 833.0,77.6 841.6,84.0 850.2,90.4 858.8,106.4 867.4,106.4 884.7,122.4 893.3,74.4" fill="none" stroke="#c9f284" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50.0" cy="45.6" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="118.8" cy="42.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="161.9" cy="55.2" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="179.1" cy="32.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="179.1" cy="52.0" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="204.9" cy="52.0" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="247.9" cy="61.6" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="247.9" cy="52.0" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="299.5" cy="48.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="359.8" cy="48.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="411.4" cy="68.0" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="497.4" cy="48.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="540.5" cy="42.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="592.1" cy="32.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="652.3" cy="58.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="721.2" cy="64.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="721.2" cy="80.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="772.8" cy="52.0" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="781.4" cy="58.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="790.0" cy="93.6" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="798.6" cy="87.2" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="807.2" cy="87.2" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="815.8" cy="80.8" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="833.0" cy="77.6" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="841.6" cy="84.0" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="850.2" cy="90.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="858.8" cy="106.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="867.4" cy="106.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="884.7" cy="122.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="893.3" cy="74.4" r="2.2" fill="#c9f284" stroke="#050a07" stroke-width="0.7"/>
+        <polyline points="50.0,50.9 118.8,61.1 161.9,64.6 179.1,61.1 179.1,78.3 204.9,78.3 247.9,68.0 247.9,61.1 299.5,71.4 359.8,74.9 411.4,71.4 497.4,61.1 540.5,64.6 592.1,40.6 652.3,57.7 721.2,64.6 721.2,88.6 772.8,64.6 781.4,71.4 790.0,92.0 798.6,85.1 807.2,92.0 815.8,88.6 833.0,95.4 841.6,95.4 850.2,88.6 858.8,102.3 867.4,88.6 884.7,102.3 893.3,81.7" fill="none" stroke="#e0555e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50.0" cy="50.9" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="118.8" cy="61.1" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="161.9" cy="64.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="179.1" cy="61.1" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="179.1" cy="78.3" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="204.9" cy="78.3" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="247.9" cy="68.0" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="247.9" cy="61.1" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="299.5" cy="71.4" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="359.8" cy="74.9" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="411.4" cy="71.4" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="497.4" cy="61.1" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="540.5" cy="64.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="592.1" cy="40.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="652.3" cy="57.7" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="721.2" cy="64.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="721.2" cy="88.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="772.8" cy="64.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="781.4" cy="71.4" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="790.0" cy="92.0" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="798.6" cy="85.1" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="807.2" cy="92.0" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="815.8" cy="88.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="833.0" cy="95.4" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="841.6" cy="95.4" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="850.2" cy="88.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="858.8" cy="102.3" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="867.4" cy="88.6" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="884.7" cy="102.3" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="893.3" cy="81.7" r="2.2" fill="#e0555e" stroke="#050a07" stroke-width="0.7"/>
+        <polyline points="50.0,146.0 118.8,134.0 161.9,140.0 179.1,110.0 179.1,122.0 204.9,122.0 247.9,146.0 247.9,140.0 299.5,116.0 359.8,116.0 411.4,146.0 497.4,140.0 540.5,122.0 592.1,140.0 652.3,158.0 721.2,152.0 721.2,146.0 772.8,134.0 781.4,134.0 790.0,158.0 798.6,158.0 807.2,146.0 815.8,146.0 833.0,128.0 841.6,140.0 850.2,158.0 858.8,164.0 867.4,176.0 884.7,176.0 893.3,140.0" fill="none" stroke="#d6e8c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50.0" cy="146.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="118.8" cy="134.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="161.9" cy="140.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="179.1" cy="110.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="179.1" cy="122.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="204.9" cy="122.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="247.9" cy="146.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="247.9" cy="140.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="299.5" cy="116.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="359.8" cy="116.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="411.4" cy="146.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="497.4" cy="140.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="540.5" cy="122.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="592.1" cy="140.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="652.3" cy="158.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="721.2" cy="152.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="721.2" cy="146.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="772.8" cy="134.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="781.4" cy="134.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="790.0" cy="158.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="798.6" cy="158.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="807.2" cy="146.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="815.8" cy="146.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="833.0" cy="128.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="841.6" cy="140.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="850.2" cy="158.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="858.8" cy="164.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="867.4" cy="176.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="884.7" cy="176.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <circle cx="893.3" cy="140.0" r="2.2" fill="#d6e8c9" stroke="#050a07" stroke-width="0.7"/>
+        <line x1="893.3" y1="74.4" x2="1160.0" y2="124.8" stroke="#c9f284" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.9"/>
+        <circle cx="1160.0" cy="124.8" r="2.4" fill="none" stroke="#c9f284" stroke-width="1"/>
+        <line x1="893.3" y1="81.7" x2="1160.0" y2="121.4" stroke="#e0555e" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.9"/>
+        <circle cx="1160.0" cy="121.4" r="2.4" fill="none" stroke="#e0555e" stroke-width="1"/>
+        <line x1="893.3" y1="140.0" x2="1160.0" y2="150.6" stroke="#d6e8c9" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.9"/>
+        <circle cx="1160.0" cy="150.6" r="2.4" fill="none" stroke="#d6e8c9" stroke-width="1"/>
+        <line x1="772.8" y1="22" x2="772.8" y2="264" stroke="#1f2e24" stroke-width="0.7" stroke-dasharray="2,4"/>
+        <text x="772.8" y="272" text-anchor="middle" font-size="7" fill="#64805c">16 Nov</text>
+        <line x1="893.3" y1="22" x2="893.3" y2="264" stroke="#1f2e24" stroke-width="0.7" stroke-dasharray="2,4"/>
+        <text x="893.3" y="272" text-anchor="middle" font-size="7" fill="#64805c">30 Nov</text>
+        <line x1="50" y1="264" x2="1160" y2="264" stroke="#1f2e24" stroke-width="0.6"/>
+        <text x="50.0" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">24 Ago</text>
+        <line x1="50.0" y1="264" x2="50.0" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="170.5" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">7 Sep</text>
+        <line x1="170.5" y1="264" x2="170.5" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="290.9" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">21 Sep</text>
+        <line x1="290.9" y1="264" x2="290.9" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="411.4" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">5 Oct</text>
+        <line x1="411.4" y1="264" x2="411.4" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="531.9" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">19 Oct</text>
+        <line x1="531.9" y1="264" x2="531.9" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="652.3" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">2 Nov</text>
+        <line x1="652.3" y1="264" x2="652.3" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="1013.7" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">14 Dic</text>
+        <line x1="1013.7" y1="264" x2="1013.7" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="1160.0" y="284" text-anchor="middle" font-size="7.5" fill="#64805c">31 Dic</text>
+        <line x1="1160.0" y1="264" x2="1160.0" y2="268" stroke="#3d5240" stroke-width="0.7"/>
+        <text x="1160" y="36" text-anchor="end" font-size="7.5" fill="#c9f284">PESO 83.2 → 80.7 kg</text>
+        <text x="1160" y="48" text-anchor="end" font-size="7.5" fill="#e0555e">GRASA 19.6 → 17.5%</text>
+        <text x="1160" y="60" text-anchor="end" font-size="7.5" fill="#d6e8c9">MÚSCULO 62.4 → 62.3 kg</text>
+        <text x="1160" y="72" text-anchor="end" font-size="6.5" fill="#64805c">ritmo observado 1-30 Nov: -0.26 kg grasa/sem</text>
       </svg>
       <div style="margin-top:8px;font-size:10.5px;color:var(--muted);">
          Ritmo proyectado: −0.5 kg grasa/semana con déficit −750 kcal + ayuno 16:8. <strong style="color:var(--green);">La línea REAL se actualiza cada lunes</strong> con los datos de la báscula — si la real queda por encima de la proyección 2 semanas seguidas, se ajusta el plan (−100 kcal o +1 HIIT). Tu serie real (18.6→19.6% en 12 días con déficit moderado) valida que el cuerpo responde; con intensidad agresiva la pendiente se acelera. Revisión semanal: si la pérdida de grasa &lt;0.3 kg/semana, −100 kcal más o +1 sesión HIIT.
@@ -1329,7 +1358,7 @@
 </div>
 
 <div style="text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);">
-  Odyssey Dashboard v56 · Juan Castro · Garmin (sleep, HRV, pasos, swim) + Fitdays/LePulse · 6 Oct 2026 · DNA Lab HUD
+  Odyssey Dashboard v57 · Juan Castro · Garmin (sleep, HRV, pasos, swim) + Fitdays/LePulse · 6 Oct 2026 · DNA Lab HUD
 </div>
 
 </div>
