@@ -387,9 +387,15 @@
   <div class="viz-section" id="mapa">
     <div class="sec-label">// Mapa del conocimiento</div>
     <h2 class="viz-title">Los artículos no viven solos: forman una red</h2>
-    <p class="viz-desc">Cada artículo enlaza con los que comparten su lógica. Pasa el cursor para ver sus conexiones, arrastra para mover la red y haz clic para fijar un artículo.</p>
+    <p class="viz-desc">Cada artículo enlaza con los que comparten su lógica. Pasa el cursor para ver sus conexiones, arrastra para girar la nebulosa y haz clic para fijar un artículo.</p>
     <div class="viz-readout" id="vizReadout" aria-live="polite"><span class="ro-hint">— pasa el cursor sobre un nodo —</span></div>
     <svg id="brainGraph" viewBox="0 0 820 500" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="background:#fff;border:1px solid #E5E5E5;border-radius:12px;">
+<g id="gAxes" pointer-events="none" fill="none" stroke="#F0F0F0" stroke-width="1">
+<line x1="24" y1="250" x2="796" y2="250"/>
+<line x1="410" y1="16" x2="410" y2="484"/>
+<ellipse cx="410" cy="250" rx="352" ry="212" stroke="#F5F5F5" stroke-dasharray="2 7"/>
+<circle cx="410" cy="250" r="1.4" fill="#E6E6E6" stroke="none"/>
+</g>
 <g id="gWorld">
 <line class="g-edge" data-s="017" data-t="006" x1="470.0" y1="300.0" x2="495.6" y2="117.3" stroke="#D8D8D8" stroke-width="1.2"/>
 <line class="g-edge" data-s="017" data-t="016" x1="470.0" y1="300.0" x2="205.0" y2="435.0" stroke="#D8D8D8" stroke-width="1.2"/>
@@ -805,20 +811,29 @@
   var nodeEls = Array.prototype.slice.call(svg.querySelectorAll('.g-node'));
   var edgeEls = Array.prototype.slice.call(svg.querySelectorAll('.g-edge'));
 
-  var nodes = nodeEls.map(function (el) {
+  // ── geometría: nube elipsoidal normalizada (x,y del layout + capa z) ──
+  var CX = 410, CY = 250, RX = 410, RY = 250;
+  var FIT = 0.84, PERSP = 0.12;     // validado: la nube nunca sale del lienzo
+  var SPIN = 0.011;                 // giro automático (rad/s)
+  var PITCH_MAX = 0.45;
+  var tSec = 0;
+
+  var nodes = nodeEls.map(function (el, i) {
     var m = /translate\(\s*(-?[\d.]+)[,\s]+(-?[\d.]+)\s*\)/.exec(el.getAttribute('transform') || '');
-    var x = m ? parseFloat(m[1]) : 0;
-    var y = m ? parseFloat(m[2]) : 0;
+    var x = m ? parseFloat(m[1]) : 0, y = m ? parseFloat(m[2]) : 0;
+    var ux = (x - CX) / RX, uy = (y - CY) / RY, r2 = ux * ux + uy * uy;
+    var uz = (r2 < 1 ? Math.sqrt(1 - r2) : 0) * 0.9 * (i % 2 ? -1 : 1);
     return { id: el.dataset.id, slug: el.dataset.slug || '', title: el.dataset.title || '',
-             el: el, circle: el.querySelector('circle'), cx: x, cy: y, x: x, y: y, deg: 0, dragging: false };
+             el: el, circle: el.querySelector('circle'),
+             x0: ux * FIT, y0: uy * FIT, z0: uz * FIT,
+             ph: i * 1.73, w: 0.16 + (i % 5) * 0.05,
+             hl: 1, depth: 0, f: 1, sx: 0, sy: 0 };
   });
   var byId = {};
   nodes.forEach(function (n) { byId[n.id] = n; });
 
   var edges = edgeEls.map(function (el) {
-    var e = { el: el, a: byId[el.dataset.s], b: byId[el.dataset.t] };
-    if (e.a) e.a.deg += 1;
-    if (e.b) e.b.deg += 1;
+    var e = { el: el, a: byId[el.dataset.s], b: byId[el.dataset.t], hl: 1 };
     return e;
   });
 
@@ -829,61 +844,72 @@
     (adj[e.b.id] = adj[e.b.id] || []).push(e.a.id);
   });
 
-  // ── nebulosa: cada nodo orbita despacio su hogar, con vaivén propio ──
-  var CX = 410, CY = 250, ROT = 0.012;
-  var RX = 410, RY = 250, FIT = 0.92;   // elipse del lienzo (el giro se hace normalizado para no salirse)
-  nodes.forEach(function (n, i) {
-    n.nx = (n.cx - CX) / RX * FIT;
-    n.ny = (n.cy - CY) / RY * FIT;
-    n.ph = i * 1.73;
-    n.w = 0.16 + (i % 5) * 0.05;
-    n.amp = 3 + (i % 4) * 1.5;
-  });
+  // ── cámara: yaw (giro) + pitch (inclinación), con inercia ──
+  var yaw = 0, pitch = 0, vYaw = 0, vPitch = 0, lastSig = '';
 
-  function place(n, t) {
-    var phi = t * ROT, c = Math.cos(phi), s = Math.sin(phi);
-    var nx = n.nx + (n.amp / RX) * Math.sin(t * n.w + n.ph);
-    var ny = n.ny + (n.amp / RY) * Math.cos(t * n.w * 0.6 + n.ph);
-    n.x = CX + (nx * c - ny * s) * RX;
-    n.y = CY + (nx * s + ny * c) * RY;
-  }
-  function paint(t, frozen) {
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      if (!frozen && !n.dragging) place(n, t);
-      n.el.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')');
+  function paint(t) {
+    var p = pitch + (reduce ? 0 : Math.sin(t * 0.18) * 0.07);
+    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(p), sp = Math.sin(p);
+    var i, n, ex, ey, ez, f, op;
+
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      var wx = n.x0 + 0.004 * Math.sin(t * n.w + n.ph);
+      var wy = n.y0 + 0.004 * Math.cos(t * n.w * 0.6 + n.ph);
+      ex = wx * cy + n.z0 * sy;
+      ez = -wx * sy + n.z0 * cy;
+      ey = wy * cp - ez * sp;
+      ez = wy * sp + ez * cp;
+      f = 1 / (1 - ez * PERSP);
+      n.sx = CX + ex * f * RX;
+      n.sy = CY + ey * f * RY;
+      n.f = f; n.depth = ez;
+      op = 0.5 + 0.5 * Math.max(0, Math.min(1, (f - 0.90) / 0.22));
+      n.el.setAttribute('transform', 'translate(' + n.sx.toFixed(1) + ',' + n.sy.toFixed(1) + ') scale(' + f.toFixed(3) + ')');
+      n.el.style.opacity = (n.hl * op).toFixed(3);
     }
-    for (var j = 0; j < edges.length; j++) {
-      var e = edges[j];
+    for (i = 0; i < edges.length; i++) {
+      var e = edges[i];
       if (!e.a || !e.b) continue;
-      e.el.setAttribute('x1', e.a.x.toFixed(1));
-      e.el.setAttribute('y1', e.a.y.toFixed(1));
-      e.el.setAttribute('x2', e.b.x.toFixed(1));
-      e.el.setAttribute('y2', e.b.y.toFixed(1));
+      var fm = (e.a.f + e.b.f) / 2;
+      e.el.setAttribute('x1', e.a.sx.toFixed(1));
+      e.el.setAttribute('y1', e.a.sy.toFixed(1));
+      e.el.setAttribute('x2', e.b.sx.toFixed(1));
+      e.el.setAttribute('y2', e.b.sy.toFixed(1));
+      e.el.setAttribute('stroke-width', (1.2 * fm).toFixed(2));
+      e.el.style.opacity = (e.hl * (0.5 + 0.5 * Math.max(0, Math.min(1, (fm - 0.90) / 0.22)))).toFixed(3);
+    }
+    // orden por profundidad: lo lejano primero
+    var order = nodes.slice().sort(function (a, b) { return a.depth - b.depth; });
+    var sig = '';
+    for (i = 0; i < order.length; i++) sig += order[i].id;
+    if (sig !== lastSig) {
+      lastSig = sig;
+      for (i = 0; i < order.length; i++) world.appendChild(order[i].el);
     }
   }
 
-  // ── estados: hover (transitorio) / selección (fija) ──
+  // ── estados ──
   var hoverId = null, selId = null;
 
   function dimAll() {
-    nodes.forEach(function (n) { n.el.style.opacity = '0.22'; n.circle.style.strokeWidth = '1'; });
-    edges.forEach(function (e) { e.el.style.opacity = '0.12'; });
+    nodes.forEach(function (n) { n.hl = 0.22; n.circle.style.strokeWidth = '1'; });
+    edges.forEach(function (e) { e.hl = 0.12; });
   }
   function brightAll() {
-    nodes.forEach(function (n) { n.el.style.opacity = '1'; n.circle.style.strokeWidth = '1.5'; });
-    edges.forEach(function (e) { e.el.style.opacity = '1'; });
+    nodes.forEach(function (n) { n.hl = 1; n.circle.style.strokeWidth = '1.5'; });
+    edges.forEach(function (e) { e.hl = 1; });
   }
   function highlight(id) {
     dimAll();
     var neigh = adj[id] || [];
     var set = [id].concat(neigh);
     nodes.forEach(function (n) {
-      if (set.indexOf(n.id) >= 0) { n.el.style.opacity = '1'; n.circle.style.strokeWidth = '2.5'; }
+      if (set.indexOf(n.id) >= 0) { n.hl = 1; n.circle.style.strokeWidth = '2.5'; }
     });
     edges.forEach(function (e) {
-      if (e.el.dataset.s === id || e.el.dataset.t === id) e.el.style.opacity = '1';
-      else if (neigh.indexOf(e.el.dataset.s) >= 0 && neigh.indexOf(e.el.dataset.t) >= 0) e.el.style.opacity = '0.5';
+      if (e.el.dataset.s === id || e.el.dataset.t === id) e.hl = 1;
+      else if (neigh.indexOf(e.el.dataset.s) >= 0 && neigh.indexOf(e.el.dataset.t) >= 0) e.hl = 0.5;
     });
   }
   function showReadout(id) {
@@ -902,48 +928,34 @@
     var id = hoverId || selId;
     if (id) highlight(id); else brightAll();
     showReadout(id);
+    paint(tSec);
   }
 
-  // ── puntero: arrastrar nodo, arrastrar la red, fijar selección ──
-  var pan = { x: 0, y: 0 };
+  // ── puntero: arrastrar = orbitar la nebulosa (sin pan, centro fijo) ──
   var drag = null;
-
-  function toSvg(ev) {
-    var r = svg.getBoundingClientRect();
-    var k = 820 / r.width;
-    return { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k };
-  }
   function nodeFrom(target) {
     var g = target && target.closest ? target.closest('.g-node') : null;
     return g ? byId[g.dataset.id] : null;
   }
 
   svg.addEventListener('pointerdown', function (ev) {
-    var p = toSvg(ev), n = nodeFrom(ev.target);
-    if (n) {
-      drag = { node: n, moved: false, sx: p.x, sy: p.y, ox: n.x - (p.x - pan.x), oy: n.y - (p.y - pan.y) };
-      n.dragging = true;
-      hoverId = n.id; apply();
-    } else {
-      drag = { node: null, moved: false, sx: p.x, sy: p.y, px: pan.x, py: pan.y };
-      svg.classList.add('grabbing');
-    }
+    var n = nodeFrom(ev.target);
+    drag = { node: n, moved: false, x: ev.clientX, y: ev.clientY };
+    if (n) { hoverId = n.id; apply(); }
     try { svg.setPointerCapture(ev.pointerId); } catch (err) {}
   });
 
   svg.addEventListener('pointermove', function (ev) {
     if (!drag) return;
-    var p = toSvg(ev);
-    if (!drag.moved && (Math.abs(p.x - drag.sx) + Math.abs(p.y - drag.sy)) > 3) drag.moved = true;
-    if (!drag.moved) return;
-    if (drag.node) {
-      drag.node.x = p.x - pan.x + drag.ox;
-      drag.node.y = p.y - pan.y + drag.oy;
-    } else {
-      pan.x = drag.px + (p.x - drag.sx);
-      pan.y = drag.py + (p.y - drag.sy);
-      if (world) world.setAttribute('transform', 'translate(' + pan.x.toFixed(1) + ',' + pan.y.toFixed(1) + ')');
+    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dx) + Math.abs(dy) < 4) return;
+      drag.moved = true;
     }
+    drag.x = ev.clientX; drag.y = ev.clientY;
+    yaw += dx * 0.006; vYaw = dx * 0.006;
+    pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + dy * 0.004));
+    vPitch = dy * 0.004;
   });
 
   function endDrag() {
@@ -951,12 +963,7 @@
     if (!drag.moved) {
       if (drag.node) selId = (selId === drag.node.id) ? null : drag.node.id;
       else selId = null;
-    } else if (drag.node) {
-      drag.node.nx = (drag.node.x - CX) / RX;
-      drag.node.ny = (drag.node.y - CY) / RY;
     }
-    if (drag.node) drag.node.dragging = false;
-    svg.classList.remove('grabbing');
     drag = null;
     apply();
   }
@@ -972,11 +979,17 @@
     if (ev.key === 'Escape' && selId) { selId = null; hoverId = null; apply(); }
   });
 
-  paint(0, reduce);
+  // ── arranque ──
+  paint(0);
   if (!reduce) {
-    var t0 = performance.now();
+    var t0 = performance.now(), prev = t0;
     (function tick(now) {
-      paint((now - t0) / 1000, false);
+      var dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+      tSec = (now - t0) / 1000;
+      yaw += SPIN * dt + vYaw;
+      pitch = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, pitch + vPitch));
+      vYaw *= Math.pow(0.03, dt * 4); vPitch *= Math.pow(0.03, dt * 4);
+      paint(tSec);
       requestAnimationFrame(tick);
     })(t0);
   }
