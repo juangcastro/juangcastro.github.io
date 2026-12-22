@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL TRABAJO NO ES TU VALOR — BrAIn · The Red Queen</title>
+<meta name="description" content="Eudaimonia, estatus y el día que nadie te pida nada. Por qué el trabajo no es tu valor, por qué el sufrimiento no es el requisito y qué se vuelve escaso cuando la abundancia material llega.">
+<meta property="og:title" content="EL TRABAJO NO ES TU VALOR">
+<meta property="og:description" content="Eudaimonia, estatus y el día que nadie te pida nada. Por qué el trabajo no es tu valor, por qué el sufrimiento no es el requisito y qué se vuelve escaso cuando la abundancia material llega.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://theredqueen.co/assets/trq-logo-main.png">
+<meta property="og:url" content="https://theredqueen.co/BrAIn/el-trabajo-no-es-tu-valor.html">
+<link rel="icon" type="image/x-icon" href="../assets/braIn-favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── Arcade Ivory: blanco puro + ink + emerald SOLO para status ── */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0A0A0A;
+    --muted: #666666;
+    --line: #E5E5E5;
+    --surface: #F5F5F5;
+    --accent: #10B981;          /* emerald — SOLO status/vivo */
+      --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Roboto', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .nm-link { color: #7C3AED; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  .nm-link:hover { color: #5B21B6; }
+  img { display: block; max-width: 100%; }
+
+  /* ── nav (idéntico en todas las páginas TRQ) ── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-brand img { width: 34px; height: auto; }
+  .nav-brand .word {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700;
+    font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--ink);
+  }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); transition: color .15s ease; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .active { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+  @media (max-width: 560px) { .nav-links a:not(.active) { display: none; } }
+
+  /* ── masthead del artículo ── */
+  .masthead {
+    position: relative; overflow: hidden;
+    text-align: center; padding: 72px 24px 56px;
+  }
+  .masthead-inner {
+    max-width: 780px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .masthead .byline { align-self: flex-start; margin-left: 24px; }
+  .masthead::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(rgba(229, 229, 229, .55) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 75% 85% at 50% 0%, black 35%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 0%, black 35%, transparent 80%);
+  }
+  .masthead .kicker {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    margin: 0 auto 28px;
+  }
+  .masthead .kicker .kicker-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
+  }
+  .masthead .kicker img.kicker-logo { height: 32px; width: auto; }
+  .masthead .kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(16, 185, 129, .18); }
+  .masthead h1 {
+    font-family: var(--display);
+    max-width: 860px; margin: 0 auto;
+    font-size: clamp(23px, 4.2vw, 38px);
+    font-weight: 800; letter-spacing: -.02em; line-height: 1.14;
+  }
+  .masthead .sub {
+    margin-top: 18px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+  }
+  .masthead .sub b { color: var(--ink); font-weight: 700; }
+  .masthead .meta { margin-top: 20px; color: var(--muted); font-size: 12px; }
+  .masthead .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ── byline estilo Substack: avatar circular + fecha ── */
+  .byline {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; align-self: flex-start; text-align: left;
+  }
+  .byline img {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid var(--line); object-fit: cover;
+  }
+  .byline .b-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .byline .b-logo { height: 15px; width: auto; display: block; }
+  .byline .b-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: .08em; color: var(--muted);
+  }
+  .byline .b-date::before { content: "·"; margin: 0 8px; color: #c8c8c8; }
+
+  /* ── cuerpo ── */
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px 40px; }
+
+  .lede {
+    font-size: 16px; line-height: 1.7; color: #333;
+    border-left: 3px solid var(--line); padding-left: 22px; margin: 8px 0 40px;
+  }
+  .lede strong { color: var(--ink); }
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(18px, 2.8vw, 24px); font-weight: 800; letter-spacing: -.015em;
+    margin: 48px 0 12px; line-height: 1.25;
+  }
+  h2 .n {
+    font-family: 'JetBrains Mono', monospace; font-size: .48em; font-weight: 500;
+    color: #b0b0b0; letter-spacing: .24em; text-transform: uppercase;
+    display: block; margin-bottom: 10px;
+  }
+  h3 { font-family: var(--display); font-size: 15px; font-weight: 700; margin: 24px 0 8px; }
+
+  p { margin: 0 0 16px; color: #222; font-size: 15.5px; }
+  p b, li b { color: var(--ink); font-weight: 700; }
+
+  ul, ol { margin: 0 0 16px 4px; padding-left: 20px; }
+  li { margin-bottom: 7px; color: #222; font-size: 15.5px; }
+
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(13px, 2.2vw, 16px);
+    font-weight: 600; text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 22px; margin: 24px 0;
+    color: var(--ink); letter-spacing: .01em;
+  }
+
+  blockquote {
+    margin: 22px 0; padding: 16px 22px;
+    border-left: 3px solid var(--ink);
+    background: var(--surface);
+    font-size: 15.5px; font-weight: 600; color: var(--ink);
+    line-height: 1.6; border-radius: 0 10px 10px 0;
+  }
+  blockquote.quote::before { content: "“"; color: #c8c8c8; font-size: 1.4em; font-weight: 800; margin-right: 2px; }
+
+  .fig { margin: 30px 0; }
+  .fig img {
+    width: 100%; height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(10, 10, 10, .10);
+  }
+  .fig figcaption {
+    margin-top: 10px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 22px 0 26px;
+    font-size: 13px;
+  }
+  th {
+    text-align: left; font-weight: 700; color: var(--ink);
+    border-bottom: 2px solid var(--ink); padding: 9px 12px;
+  }
+  td { border-bottom: 1px solid var(--line); padding: 9px 12px; color: #222; }
+  tr:last-child td { border-bottom: none; }
+
+  .divider { height: 1px; background: var(--line); margin: 44px 0; }
+
+  .outro {
+    margin-top: 44px;
+    font-size: 12px; color: var(--muted); line-height: 1.65;
+    border-top: 1px solid var(--line); padding-top: 20px;
+  }
+  .outro a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line); }
+
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    margin-top: 36px; transition: color .15s ease;
+  }
+  .back:hover { color: var(--ink); }
+  .back::before { content: "←"; }
+
+  footer {
+    border-top: 1px solid var(--line); background: var(--bg);
+    padding: 28px 24px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: .1em; color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* ── artículos relacionados ── */
+  .related { margin: 30px 0 8px; padding: 20px 24px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .related-head { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .related-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .related-list li { font-size: 14px; color: #222; margin: 0; }
+  .related-list a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line); transition: text-decoration-color .15s ease; }
+  .related-list a:hover { text-decoration-color: var(--ink); }
+  .rel-why { color: var(--muted); font-size: 13px; }
+
+  /* ── apoya BrAIn ── */
+  .support { margin: 30px 0 8px; padding: 20px 24px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: center; }
+  .support-head { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .support-text { font-size: 14px; color: #444; max-width: 480px; margin: 0 auto 14px; line-height: 1.6; }
+  .support-amounts { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+  .sup-btn { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 22px; background: #fff; text-decoration: none; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+  .sup-btn:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .support-note { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <img src="../assets/trq-logo-main.png" alt="Logo de The Red Queen">
+      <span class="word">The Red Queen</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">TRQ</a>
+      <a class="active" href="../brain.html">BrAIn</a>
+      <a href="la-mente-se-construye-creando.html">Porqué esto</a>
+      <a href="../brain.html#newsletter">Suscríbete</a>
+    </div>
+  </div>
+</nav>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="kicker">
+      <img class="kicker-logo" src="../assets/brain-logo-only.png" alt="BrAIn">
+      <span class="kicker-num">ARTÍCULO 021</span>
+    </div>
+    <h1>EL TRABAJO NO ES TU VALOR</h1>
+    <div class="sub">EUDAIMONIA, ESTATUS Y EL DÍA QUE NADIE TE PIDA NADA</div>
+    <div class="byline">
+      <img src="../assets/avatar-juan.png" alt="Juan Castro">
+      <span class="b-name">Juan Castro</span><span class="b-date">01 FEB 2027</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="lede">
+    Hace 23 siglos, Aristóteles imaginó lo imposible en esa época: que cada herramienta hiciera su propio trabajo. De esa forma, el amo no necesitaría esclavos.<br>
+    Había descrito la automatización.<br>
+    Y la pregunta que hizo después: si las máquinas hacen el trabajo, <b>¿para qué es la vida humana?</b>
+  </div>
+
+  <h2><span class="n">01</span>Eudaimonia no es felicidad</h2>
+
+  <p><i>Eudaimonia</i> es el florecimiento, el ejercicio activo de tus capacidades más altas a lo largo de toda la vida. La palabra clave es <i>ejercicio</i>. La eudaimonia no se tiene, se practica, como se hace un oficio.</p>
+
+  <p>Exige además schole: ocio genuino. No el sofá con el celular. El tiempo en que uno piensa, crea, discute (y crece). Aristóteles lo dijo: trabajamos para poder tener ocio. El trabajo era la entrada; el <i>florecimiento</i>, el fin.</p>
+
+  <p>Y dejó otras ideas importantes. Poiesis es el hacer: producir cosas cuyo fin está fuera de ellas. Praxis es la acción que lleva su propósito dentro: pensar, criar, cuidar, volverse alguien. Poiesis es lo que hacemos para vivir. Praxis es el vivir mismo.</p>
+
+  <p>De ahí sale todo lo demás: las máquinas automatizan poiesis. No pueden automatizar praxis.</p>
+
+  <h2><span class="n">02</span>Ser más allá del trabajo</h2>
+
+  <p>Si eso es cierto, la pregunta del comienzo debería producir alivio. Casi nunca lo produce: produce miedo.</p>
+
+  <p>Y ese miedo no habla de las máquinas. Habla de que llevamos generaciones colapsando la identidad dentro del oficio. Somos el cargo. Somos lo que entregamos el viernes.</p>
+
+  <p>Max Weber lo vio con claridad hace más de un siglo. En la ética protestante el trabajo se convirtió en un deber sagrado y la acumulación de riqueza en una señal de gracia divina: el éxito económico era leído como indicio de estar entre los elegidos. Esa motivación religiosa dio origen al espíritu del capitalismo moderno.</p>
+
+  <p>Con el tiempo la teología se diluyó. El sistema económico y burocrático que había ayudado a crear ya no necesitaba de Dios para funcionar. Lo que había sido una vocación interior se transformó en compulsión externa: la presión impersonal de trabajar, producir, competir y acumular simplemente para no quedar fuera. Weber llamó a esa estructura “jaula de hierro”. Una vez consolidada, ya no se podía salir de ella con facilidad, aunque se hubiera perdido el sentido original que le daba legitimidad.</p>
+
+  <p>Su veredicto final sigue siendo incómodo: el hombre moderno terminaría convertido en especialista sin espíritu o en hedonistas puros. El primero, altamente competente y eficiente, pero vacío de vocación; el segundo, orientado al placer y al consumo, pero sin profundidad interior. Ambos viven dentro de la misma jaula.</p>
+
+  <p>Y lo definitivo es que esa jaula ya no solo nos rodea desde fuera. La hemos interiorizado. Actuamos según su lógica como si fuera nuestra propia voluntad.</p>
+
+  <p>Por eso quitar la obligación de trabajar no libera a nadie por sí solo. Los ganadores de lotería vuelven a su línea base en uno o dos años. El dinero resuelve la escasez y deja intacto el problema: <b>quién eres cuando nadie te necesita.</b></p>
+
+  <p>El trabajo nunca fue la fuente de tu valor. Fue la fuente de tu supervivencia, y confundir las dos es el error más caro de la modernidad. La dignidad no es un salario que te ganas produciendo.</p>
+
+  <h2><span class="n">03</span>El sufrimiento como prueba</h2>
+
+  <p>Queda una creencia más difícil de soltar, porque tiene una parte verdadera: que el sentido hay que ganárselo sufriendo.</p>
+
+  <p>La parte verdadera es que la dificultad ennoblece. De eso no se sigue que el sufrimiento sea el requisito. El dolor no te hace mejor: te hace alguien que sobrevivió. Lo que nos falta no es miseria, es una vida que todavía nos exija algo aunque nadie pueda obligarnos.</p>
+
+  <p>Un proyecto difícil que elegiste te construye. Un trabajo que odiaste diez años también te exigió, y no te construyó: te gastó.</p>
+
+  <p>Conserva la dificultad elegida. Suelta el dolor inútil que vestimos de virtud.</p>
+
+  <h2><span class="n">04</span>El estatus: la última escasez</h2>
+
+  <p>Supón que mañana toda necesidad material está cubierta. Queda un vacío, y es el que está detrás de casi todas nuestras crueldades.</p>
+
+  <p>René Girard explicó el mecanismo: casi nunca sabemos lo que queremos por nosotros mismos; lo aprendemos mirando lo que otros quieren. El deseo es mimético. Mira a un niño ignorar un juguete hasta que otro lo agarra: de pronto ese juguete se vuelve irresistible. No perseguimos el objeto en sí; perseguimos la <i>plenitud de ser</i> que le imaginamos al otro que lo posee.</p>
+
+  <p>De ahí la consecuencia incómoda: la abundancia material no apaga la competencia. El estatus es posicional; no se fabrica para todos a la vez. Cuando los bienes se vuelven baratos y accesibles, la rivalidad no desaparece: sube un piso. Se desplaza hacia lo que sigue siendo escaso —atención, reconocimiento, rango, prestigio—. Y una sociedad bajo esa presión (el estatus no se resuelve "produciendo más") deja de buscar soluciones y empieza a buscar culpables (es más fácil que buscar una solución estructural).</p>
+
+  <p>Pero el estatus también puede ser una palanca. Cuando la comodidad es común y la inteligencia se vuelve barata, tanto consumir como producir dejan de ser señales fuertes. Lo que sigue escaso —y lo que ninguna máquina fabrica en serie— es el criterio, la integridad, la valentía, la compasión, y la disposición a servir cuando no te hace falta.</p>
+
+  <p>La nueva medida del estatus no es lo que tienes. Es lo que cargas (las virtudes que perfeccionas).</p>
+
+  <h2><span class="n">05</span>Por qué esto deja de ser filosofía</h2>
+
+  <p>Hasta aquí, ideas antiguas. Lo que las vuelve urgentes es la parte material: la automatización ya no toca el trabajo manual, toca el trabajo de pensar. Lo que se automatiza es justo la capa con la que demostrábamos que servíamos. La poiesis completa.</p>
+
+  <p>Tres consecuencias, en este orden.</p>
+
+  <ol>
+      <li>La identidad queda al descubierto: cuando el trabajo ya no te define porque no hay trabajo, descubres cuánto de ti habías depositado ahí. La crisis no será económica primero, será crisis de sentido.</li>
+      <li>El estatus se agrava: si producir deja de distinguir a nadie, la competencia se corre entera hacia la atención y el rango, y ahí una transición torpe fabrica enemigos/culpables que produzcan cohesión en el grupo. (lo que pasa en Europa con los temas migratorios musulmanes?)</li>
+      <li>Y aparece la pregunta de propiedad: Aristóteles imaginó herramientas que trabajaran solas, pero el ocio de unos lo pagaban los esclavos de otros. Si los motores de la abundancia quedan en pocas manos, no obtienes florecimiento: obtienes dependencia.</li>
+    </ol>
+
+  <p>La distribución no es un detalle técnico ni un ajuste posterior. Es lo que decide si estas tres consecuencias se vuelven manejables o se refuerzan entre sí. Sin una distribución amplia de lo que producen las máquinas, la crisis de sentido se profundiza, la rivalidad por el estatus se vuelve más despiadada y la dependencia se convierte en la forma normal de existencia. La tecnología por sí sola no elige ninguno de esos desenlaces. La propiedad sí.</p>
+
+  <h2><span class="n">—</span>Para el inversionista que hay en ti</h2>
+
+  <p>El P&L es poiesis: una actividad que produce un resultado externo al propio acto. Sirve para medir, no para formar. Sin embargo, casi todos los traders lo llevan como un boletín de calificaciones morales. Cada operación ganadora confirma valía; cada pérdida la cuestiona. Eso es el colapso de Weber aplicado a las velas japonesas: la acumulación deja de ser un medio y se convierte en señal de gracia o de condena.</p>
+
+  <p>Lo que sostiene a alguien veinte años en el oficio no es el resultado. Es que la práctica, repetida con criterio, lo convirtió en otro: alguien con paciencia, con consistencia y con la capacidad de cargar la incertidumbre sin convertirla en juicio sobre sí mismo. Eso ya no es poiesis. Es praxis. El fin deja de estar fuera del acto y pasa a estar en la transformación de quien lo ejecuta.</p>
+
+  <h2><span class="n">Reflexión final</span>El martes sin nadie</h2>
+
+  <p>Imagina un martes cualquiera dentro de diez años. Nada de lo que haces hoy hace falta. Nadie te espera, nadie te paga, nadie te corrige. El calendario está vacío y va a seguir vacío.</p>
+
+  <p>Casi todo el mundo siente alivio. Un segundo después, vértigo.</p>
+
+  <p>Ese vértigo es la información. No viene del ocio: viene de que nunca aprendimos a estar en el mundo sin que alguien nos necesite. Toda la vida adulta la pasamos respondiendo a una demanda —un jefe, un cliente, un plazo— y confundimos esa respuesta con carácter. El vértigo es el momento en que se acaba la demanda y descubrimos que había muy poco debajo.</p>
+
+  <p>La abundancia no va a arreglar esa costumbre. La va a dejar a la vista.</p>
+
+  <p>Así que la pregunta útil no es qué harías con más tiempo libre. Es esta: ¿qué harías igual si nadie te lo pidiera, nadie te lo pagara y nadie te lo reconociera?</p>
+
+  <div class="related">
+    <div class="related-head">// Artículos relacionados</div>
+    <ul class="related-list">
+      <li><a href="el-sistema-se-reprograma.html"><b>El sistema se reprograma</b></a> <span class="rel-why">· la identidad que se reprograma</span></li>
+      <li><a href="la-disciplina-del-no.html"><b>La disciplina del no</b></a> <span class="rel-why">· quitar como método</span></li>
+      <li><a href="economia-de-la-ia.html"><b>La economía de la IA</b></a> <span class="rel-why">· cuando pensar se vuelve barato</span></li>
+      <li><a href="watts-y-wafers.html"><b>Watts y wafers</b></a> <span class="rel-why">· las dos monedas de la nueva era</span></li>
+      <li><a href="la-red-es-el-producto.html"><b>La red es el producto</b></a> <span class="rel-why">· el valor que crece con cada usuario</span></li>
+      <li><a href="teoria-de-juegos.html"><b>Teoría de juegos</b></a> <span class="rel-why">· el estatus como competencia</span></li>
+    </ul>
+  </div>
+
+  <div class="support">
+    <div class="support-head">// Apoya BrAIn</div>
+    <p class="support-text">Si este artículo te movió algo, sigue a <a href="../brain.html">BrAIn</a> — en cada pieza aprendemos y aplicamos conceptos para pensar mejor.</p>
+    <p class="support-text">Ayúdame a seguir escribiendo, invítame un café (o un almuerzo!) — cualquier aporte suma.</p>
+    <div class="support-amounts">
+      <a class="sup-btn" href="https://ko-fi.com/coffee4brain?amount=10" target="_blank" rel="noopener">$10</a>
+      <a class="sup-btn" href="https://ko-fi.com/coffee4brain?amount=20" target="_blank" rel="noopener">$20</a>
+      <a class="sup-btn" href="https://ko-fi.com/coffee4brain?amount=50" target="_blank" rel="noopener">$50</a>
+    </div>
+    <p class="support-note">// gracias por mantener esto vivo</p>
+  </div>
+
+  <div class="divider"></div>
+  <p class="back"><a href="../brain.html">← Volver a BrAIn</a></p>
+</div>
+
+
+<footer>
+  <span>© 2026 The Red Queen — Checkmate the System · <a href="../trq-terms.html">Términos</a></span>
+</footer>
+
+</body>
+</html>
