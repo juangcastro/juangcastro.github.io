@@ -813,7 +813,7 @@
 
   // ── geometría: nube elipsoidal normalizada (x,y del layout + capa z) ──
   var CX = 410, CY = 250, RX = 410, RY = 250;
-  var FIT = 0.84, PERSP = 0.12;     // validado: la nube nunca sale del lienzo
+  var FIT = 0.78, PERSP = 0.12;     // validado: la nube nunca sale del lienzo
   var SPIN = 0.011;                 // giro automático (rad/s)
   var PITCH_MAX = 0.45;
   var tSec = 0;
@@ -821,8 +821,8 @@
   var nodes = nodeEls.map(function (el, i) {
     var m = /translate\(\s*(-?[\d.]+)[,\s]+(-?[\d.]+)\s*\)/.exec(el.getAttribute('transform') || '');
     var x = m ? parseFloat(m[1]) : 0, y = m ? parseFloat(m[2]) : 0;
-    var ux = (x - CX) / RX, uy = (y - CY) / RY, r2 = ux * ux + uy * uy;
-    var uz = (r2 < 1 ? Math.sqrt(1 - r2) : 0) * 0.9 * (i % 2 ? -1 : 1);
+    var ux = (x - CX) / RX, uy = (y - CY) / RY;
+    var uz = ((((i * 7919 + 13) % 97) / 96) * 2 - 1) * 0.5;   // volumen: z repartido, no en función del radio
     return { id: el.dataset.id, slug: el.dataset.slug || '', title: el.dataset.title || '',
              el: el, circle: el.querySelector('circle'),
              x0: ux * FIT, y0: uy * FIT, z0: uz * FIT,
