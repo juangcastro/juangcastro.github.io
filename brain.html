@@ -320,6 +320,20 @@
   #brainGraph { display: block; margin: 0 auto; max-width: 820px; }
   #brainGraph .g-node { transition: opacity .2s ease; }
   #brainGraph .g-edge { transition: opacity .2s ease; }
+  .viz-readout {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .03em;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 20px; margin: 0 0 12px; white-space: nowrap; overflow: hidden;
+  }
+  .viz-readout .ro-hint { color: var(--muted); }
+  .viz-readout .ro-id { color: var(--accent); font-weight: 700; }
+  .viz-readout .ro-sep { color: var(--line); }
+  .viz-readout .ro-title { color: var(--ink); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .viz-readout .ro-link { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; flex: 0 0 auto; }
+  .viz-readout .ro-link:hover { border-bottom-color: var(--ink); }
+  #brainGraph { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  #brainGraph.grabbing { cursor: grabbing; }
+  @media (max-width: 640px) { .viz-readout { font-size: 10px; gap: 5px; } }
   .viz-legend { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-align: center; margin-top: 14px; }
 
   /* ── estados de publicación ── */
@@ -373,8 +387,10 @@
   <div class="viz-section" id="mapa">
     <div class="sec-label">// Mapa del conocimiento</div>
     <h2 class="viz-title">Los artículos no viven solos: forman una red</h2>
-    <p class="viz-desc">Cada artículo enlaza con los que comparten su lógica. Pasa el cursor para ver las conexiones de un artículo, y haz clic para leerlo.</p>
+    <p class="viz-desc">Cada artículo enlaza con los que comparten su lógica. Pasa el cursor para ver sus conexiones, arrastra para mover la red y haz clic para fijar un artículo.</p>
+    <div class="viz-readout" id="vizReadout" aria-live="polite"><span class="ro-hint">— pasa el cursor sobre un nodo —</span></div>
     <svg id="brainGraph" viewBox="0 0 820 500" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="background:#fff;border:1px solid #E5E5E5;border-radius:12px;">
+<g id="gWorld">
 <line class="g-edge" data-s="017" data-t="006" x1="470.0" y1="300.0" x2="495.6" y2="117.3" stroke="#D8D8D8" stroke-width="1.2"/>
 <line class="g-edge" data-s="017" data-t="016" x1="470.0" y1="300.0" x2="205.0" y2="435.0" stroke="#D8D8D8" stroke-width="1.2"/>
 <line class="g-edge" data-s="017" data-t="018" x1="470.0" y1="300.0" x2="690.0" y2="360.0" stroke="#D8D8D8" stroke-width="1.2"/>
@@ -406,13 +422,14 @@
 <line class="g-edge" data-s="020" data-t="011" x1="300.0" y1="240.0" x2="303.5" y2="99.7" stroke="#D8D8D8" stroke-width="1.2"/>
 <line class="g-edge" data-s="020" data-t="012" x1="300.0" y1="240.0" x2="371.1" y2="260.0" stroke="#D8D8D8" stroke-width="1.2"/>
 <line class="g-edge" data-s="020" data-t="016" x1="300.0" y1="240.0" x2="205.0" y2="435.0" stroke="#D8D8D8" stroke-width="1.2"/>
-<g class="g-node" data-id="002" data-slug="BrAIn/primeros-principios.html" transform="translate(611.4,198.4)"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">002</text></g><g class="g-node" data-id="003" data-slug="BrAIn/casino-de-la-opinion.html" transform="translate(150.9,178.4)"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">003</text></g><g class="g-node" data-id="004" data-slug="BrAIn/cinco-ecuaciones.html" transform="translate(567.3,45.0)"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">004</text></g><g class="g-node" data-id="005" data-slug="BrAIn/watts-y-wafers.html" transform="translate(224.3,307.9)"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">005</text></g><g class="g-node" data-id="006" data-slug="BrAIn/el-divorcio.html" transform="translate(495.6,117.3)"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">006</text></g><g class="g-node" data-id="007" data-slug="BrAIn/economia-de-la-ia.html" transform="translate(45.0,280.3)"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">007</text></g><g class="g-node" data-id="008" data-slug="BrAIn/teoria-de-juegos.html" transform="translate(378.7,177.4)"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">008</text></g><g class="g-node" data-id="009" data-slug="BrAIn/crecimiento-tech-y-consumo.html" transform="translate(308.7,376.7)"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">009</text></g><g class="g-node" data-id="010" data-slug="BrAIn/busqueda-de-la-verdad.html" transform="translate(600.3,316.4)"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">010</text></g><g class="g-node" data-id="011" data-slug="BrAIn/kelly-para-vender.html" transform="translate(303.5,99.7)"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">011</text></g><g class="g-node" data-id="012" data-slug="BrAIn/hyperliquid-evolucion-de-la-bolsa.html" transform="translate(371.1,260.0)"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">012</text></g><g class="g-node" data-id="013" data-slug="brain-sort-yourself-out.html" transform="translate(775.0,127.6)"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">013</text></g><g class="g-node" data-id="001" data-slug="BrAIn/la-mente-se-construye-creando.html" transform="translate(410.0,91.1)"><circle r="11" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">001</text></g>
-<g class="g-node" data-id="014" data-slug="BrAIn/la-red-es-el-producto.html" transform="translate(482.8,413.5)"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">014</text></g>
-<g class="g-node" data-id="015" data-slug="BrAIn/la-red-sin-dueno.html" transform="translate(642.4,455.0)"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">015</text></g>
-<g class="g-node" data-id="016" data-slug="BrAIn/la-disciplina-del-no.html" transform="translate(205.0,435.0)"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">016</text></g>
-<g class="g-node" data-id="018" data-slug="BrAIn/menos-informacion-mejor-mente.html" transform="translate(690.0,360.0)"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">018</text></g>
-<g class="g-node" data-id="020" data-slug="BrAIn/la-ola-del-estadio.html" transform="translate(300.0,240.0)"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">020</text></g>
-<g class="g-node" data-id="017" data-slug="BrAIn/el-sistema-se-reprograma.html" transform="translate(470.0,300.0)"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">017</text></g>
+<g class="g-node" data-id="002" data-slug="BrAIn/primeros-principios.html" transform="translate(611.4,198.4)" data-title="Primeros principios: la cadena que nunca se rompió"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">002</text></g><g class="g-node" data-id="003" data-slug="BrAIn/casino-de-la-opinion.html" transform="translate(150.9,178.4)" data-title="El casino de la opinión: por qué apostamos a todo"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">003</text></g><g class="g-node" data-id="004" data-slug="BrAIn/cinco-ecuaciones.html" transform="translate(567.3,45.0)" data-title="Las cinco ecuaciones que gobiernan tu vida financiera"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">004</text></g><g class="g-node" data-id="005" data-slug="BrAIn/watts-y-wafers.html" transform="translate(224.3,307.9)" data-title="Watts y wafers: las dos monedas de la nueva era"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">005</text></g><g class="g-node" data-id="006" data-slug="BrAIn/el-divorcio.html" transform="translate(495.6,117.3)" data-title="El divorcio: el juego que prometiste jugar para siempre"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">006</text></g><g class="g-node" data-id="007" data-slug="BrAIn/economia-de-la-ia.html" transform="translate(45.0,280.3)" data-title="La economía de la IA: cuando pensar se vuelve barato"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">007</text></g><g class="g-node" data-id="008" data-slug="BrAIn/teoria-de-juegos.html" transform="translate(378.7,177.4)" data-title="Teoría de juegos: no juegas contra el mercado"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">008</text></g><g class="g-node" data-id="009" data-slug="BrAIn/crecimiento-tech-y-consumo.html" transform="translate(308.7,376.7)" data-title="Crecimiento tecnológico y consumo: comprar antes que todos"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">009</text></g><g class="g-node" data-id="010" data-slug="BrAIn/busqueda-de-la-verdad.html" transform="translate(600.3,316.4)" data-title="La inversión es la búsqueda de la verdad"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">010</text></g><g class="g-node" data-id="011" data-slug="BrAIn/kelly-para-vender.html" transform="translate(303.5,99.7)" data-title="Kelly para vender: cuánto de tu tiempo apostar a cada deal"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">011</text></g><g class="g-node" data-id="012" data-slug="BrAIn/hyperliquid-evolucion-de-la-bolsa.html" transform="translate(371.1,260.0)" data-title="Hyperliquid y la evolución de la bolsa: cuando el mercado se volvió protocolo"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">012</text></g><g class="g-node" data-id="013" data-slug="brain-sort-yourself-out.html" transform="translate(775.0,127.6)" data-title="Siete preguntas y un papel: ponte en orden"><circle r="9" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">013</text></g><g class="g-node" data-id="001" data-slug="BrAIn/la-mente-se-construye-creando.html" transform="translate(410.0,91.1)" data-title="La mente se construye creando: por qué escribir, por qué leer, por qué esto existe"><circle r="11" fill="#0A0A0A" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">001</text></g>
+<g class="g-node" data-id="014" data-slug="BrAIn/la-red-es-el-producto.html" transform="translate(482.8,413.5)" data-title="La red es el producto: por qué el valor crece con cada usuario"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">014</text></g>
+<g class="g-node" data-id="015" data-slug="BrAIn/la-red-sin-dueno.html" transform="translate(642.4,455.0)" data-title="La red sin dueño: el efecto de red en la era de los protocolos"><circle r="9" fill="#7C3AED" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">015</text></g>
+<g class="g-node" data-id="016" data-slug="BrAIn/la-disciplina-del-no.html" transform="translate(205.0,435.0)" data-title="La disciplina del no: por qué quitar funciona mejor que añadir"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">016</text></g>
+<g class="g-node" data-id="018" data-slug="BrAIn/menos-informacion-mejor-mente.html" transform="translate(690.0,360.0)" data-title="Menos información, mejor mente: el contenido es gratis, la atención no"><circle r="9" fill="#10B981" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">018</text></g>
+<g class="g-node" data-id="020" data-slug="BrAIn/la-ola-del-estadio.html" transform="translate(300.0,240.0)" data-title="La ola del estadio: por qué los mercados suben por coordinación y caen por descoordinación"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">020</text></g>
+<g class="g-node" data-id="017" data-slug="BrAIn/el-sistema-se-reprograma.html" transform="translate(470.0,300.0)" data-title="El sistema se reprograma: no eres quien crees — estás programado para serlo"><circle r="9" fill="#F59E0B" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/><text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555" style="pointer-events:none">017</text></g>
+</g>
 </svg>
     <p class="viz-legend">Fundamentos · La nueva era · Conducta · Método — los colores agrupan las cuatro familias de la red.</p>
   </div>
@@ -781,45 +798,189 @@
   'use strict';
   var svg = document.getElementById('brainGraph');
   if (!svg) return;
-  var nodes = Array.prototype.slice.call(svg.querySelectorAll('.g-node'));
-  var edges = Array.prototype.slice.call(svg.querySelectorAll('.g-edge'));
-  var adj = {};
-  edges.forEach(function (e) {
-    (adj[e.dataset.s] = adj[e.dataset.s] || []).push(e.dataset.t);
-    (adj[e.dataset.t] = adj[e.dataset.t] || []).push(e.dataset.s);
+  var world = document.getElementById('gWorld');
+  var readout = document.getElementById('vizReadout');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var nodeEls = Array.prototype.slice.call(svg.querySelectorAll('.g-node'));
+  var edgeEls = Array.prototype.slice.call(svg.querySelectorAll('.g-edge'));
+
+  var nodes = nodeEls.map(function (el) {
+    var m = /translate\(\s*(-?[\d.]+)[,\s]+(-?[\d.]+)\s*\)/.exec(el.getAttribute('transform') || '');
+    var x = m ? parseFloat(m[1]) : 0;
+    var y = m ? parseFloat(m[2]) : 0;
+    return { id: el.dataset.id, slug: el.dataset.slug || '', title: el.dataset.title || '',
+             el: el, circle: el.querySelector('circle'), cx: x, cy: y, x: x, y: y, deg: 0, dragging: false };
+  });
+  var byId = {};
+  nodes.forEach(function (n) { byId[n.id] = n; });
+
+  var edges = edgeEls.map(function (el) {
+    var e = { el: el, a: byId[el.dataset.s], b: byId[el.dataset.t] };
+    if (e.a) e.a.deg += 1;
+    if (e.b) e.b.deg += 1;
+    return e;
   });
 
+  var adj = {};
+  edges.forEach(function (e) {
+    if (!e.a || !e.b) return;
+    (adj[e.a.id] = adj[e.a.id] || []).push(e.b.id);
+    (adj[e.b.id] = adj[e.b.id] || []).push(e.a.id);
+  });
+
+  // ── nebulosa: cada nodo orbita despacio su hogar, con vaivén propio ──
+  var CX = 410, CY = 250, ROT = 0.012;
+  nodes.forEach(function (n, i) {
+    var dx = n.cx - CX, dy = n.cy - CY;
+    n.r = Math.sqrt(dx * dx + dy * dy) || 1;
+    n.th = Math.atan2(dy, dx);
+    n.ph = i * 1.73;
+    n.w = 0.16 + (i % 5) * 0.05;
+    n.amp = 4 + (i % 4) * 2;
+  });
+
+  function place(n, t) {
+    var th = n.th + t * ROT + (n.amp / n.r) * Math.cos(t * n.w * 0.6 + n.ph);
+    var r = n.r + n.amp * Math.sin(t * n.w + n.ph);
+    n.x = CX + Math.cos(th) * r;
+    n.y = CY + Math.sin(th) * r;
+  }
+  function paint(t, frozen) {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!frozen && !n.dragging) place(n, t);
+      n.el.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')');
+    }
+    for (var j = 0; j < edges.length; j++) {
+      var e = edges[j];
+      if (!e.a || !e.b) continue;
+      e.el.setAttribute('x1', e.a.x.toFixed(1));
+      e.el.setAttribute('y1', e.a.y.toFixed(1));
+      e.el.setAttribute('x2', e.b.x.toFixed(1));
+      e.el.setAttribute('y2', e.b.y.toFixed(1));
+    }
+  }
+
+  // ── estados: hover (transitorio) / selección (fija) ──
+  var hoverId = null, selId = null;
+
   function dimAll() {
-    nodes.forEach(function (n) {
-      n.style.opacity = '0.25';
-      n.querySelector('circle').style.strokeWidth = '1';
-    });
-    edges.forEach(function (e) { e.style.opacity = '0.15'; });
+    nodes.forEach(function (n) { n.el.style.opacity = '0.22'; n.circle.style.strokeWidth = '1'; });
+    edges.forEach(function (e) { e.el.style.opacity = '0.12'; });
   }
   function brightAll() {
-    nodes.forEach(function (n) { n.style.opacity = '1'; n.querySelector('circle').style.strokeWidth = '1.5'; });
-    edges.forEach(function (e) { e.style.opacity = '1'; });
+    nodes.forEach(function (n) { n.el.style.opacity = '1'; n.circle.style.strokeWidth = '1.5'; });
+    edges.forEach(function (e) { e.el.style.opacity = '1'; });
   }
   function highlight(id) {
     dimAll();
     var neigh = adj[id] || [];
     var set = [id].concat(neigh);
     nodes.forEach(function (n) {
-      if (set.indexOf(n.dataset.id) >= 0) {
-        n.style.opacity = '1';
-        n.querySelector('circle').style.strokeWidth = '2.5';
-      }
+      if (set.indexOf(n.id) >= 0) { n.el.style.opacity = '1'; n.circle.style.strokeWidth = '2.5'; }
     });
     edges.forEach(function (e) {
-      if (e.dataset.s === id || e.dataset.t === id) e.style.opacity = '1';
-      else if (neigh.indexOf(e.dataset.s) >= 0 && neigh.indexOf(e.dataset.t) >= 0) e.style.opacity = '0.6';
+      if (e.el.dataset.s === id || e.el.dataset.t === id) e.el.style.opacity = '1';
+      else if (neigh.indexOf(e.el.dataset.s) >= 0 && neigh.indexOf(e.el.dataset.t) >= 0) e.el.style.opacity = '0.5';
     });
   }
-  nodes.forEach(function (n) {
-    n.addEventListener('mouseenter', function () { highlight(n.dataset.id); });
-    n.addEventListener('mouseleave', brightAll);
-    n.addEventListener('click', function () { window.location.href = n.dataset.slug; });
+  function showReadout(id) {
+    if (!readout) return;
+    if (!id || !byId[id]) {
+      readout.innerHTML = '<span class="ro-hint">— pasa el cursor sobre un nodo —</span>';
+      return;
+    }
+    var n = byId[id];
+    var t = n.title.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    readout.innerHTML = '<span class="ro-id">' + n.id + '</span><span class="ro-sep">·</span>' +
+      '<span class="ro-title">' + t + '</span>' +
+      (n.slug ? '<a class="ro-link" href="' + n.slug + '">leer →</a>' : '');
+  }
+  function apply() {
+    var id = hoverId || selId;
+    if (id) highlight(id); else brightAll();
+    showReadout(id);
+  }
+
+  // ── puntero: arrastrar nodo, arrastrar la red, fijar selección ──
+  var pan = { x: 0, y: 0 };
+  var drag = null;
+
+  function toSvg(ev) {
+    var r = svg.getBoundingClientRect();
+    var k = 820 / r.width;
+    return { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k };
+  }
+  function nodeFrom(target) {
+    var g = target && target.closest ? target.closest('.g-node') : null;
+    return g ? byId[g.dataset.id] : null;
+  }
+
+  svg.addEventListener('pointerdown', function (ev) {
+    var p = toSvg(ev), n = nodeFrom(ev.target);
+    if (n) {
+      drag = { node: n, moved: false, sx: p.x, sy: p.y, ox: n.x - (p.x - pan.x), oy: n.y - (p.y - pan.y) };
+      n.dragging = true;
+      hoverId = n.id; apply();
+    } else {
+      drag = { node: null, moved: false, sx: p.x, sy: p.y, px: pan.x, py: pan.y };
+      svg.classList.add('grabbing');
+    }
+    try { svg.setPointerCapture(ev.pointerId); } catch (err) {}
   });
+
+  svg.addEventListener('pointermove', function (ev) {
+    if (!drag) return;
+    var p = toSvg(ev);
+    if (!drag.moved && (Math.abs(p.x - drag.sx) + Math.abs(p.y - drag.sy)) > 3) drag.moved = true;
+    if (!drag.moved) return;
+    if (drag.node) {
+      drag.node.x = p.x - pan.x + drag.ox;
+      drag.node.y = p.y - pan.y + drag.oy;
+    } else {
+      pan.x = drag.px + (p.x - drag.sx);
+      pan.y = drag.py + (p.y - drag.sy);
+      if (world) world.setAttribute('transform', 'translate(' + pan.x.toFixed(1) + ',' + pan.y.toFixed(1) + ')');
+    }
+  });
+
+  function endDrag() {
+    if (!drag) return;
+    if (!drag.moved) {
+      if (drag.node) selId = (selId === drag.node.id) ? null : drag.node.id;
+      else selId = null;
+    } else if (drag.node) {
+      var dx = drag.node.x - CX, dy = drag.node.y - CY;
+      drag.node.r = Math.sqrt(dx * dx + dy * dy) || 1;
+      drag.node.th = Math.atan2(dy, dx);
+    }
+    if (drag.node) drag.node.dragging = false;
+    svg.classList.remove('grabbing');
+    drag = null;
+    apply();
+  }
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  nodes.forEach(function (n) {
+    n.el.addEventListener('pointerenter', function () { hoverId = n.id; apply(); });
+    n.el.addEventListener('pointerleave', function () { if (hoverId === n.id) hoverId = null; apply(); });
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && selId) { selId = null; hoverId = null; apply(); }
+  });
+
+  paint(0, reduce);
+  if (!reduce) {
+    var t0 = performance.now();
+    (function tick(now) {
+      paint((now - t0) / 1000, false);
+      requestAnimationFrame(tick);
+    })(t0);
+  }
+  apply();
 })();
 </script>
 </body>
