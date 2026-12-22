@@ -831,20 +831,21 @@
 
   // ── nebulosa: cada nodo orbita despacio su hogar, con vaivén propio ──
   var CX = 410, CY = 250, ROT = 0.012;
+  var RX = 410, RY = 250, FIT = 0.92;   // elipse del lienzo (el giro se hace normalizado para no salirse)
   nodes.forEach(function (n, i) {
-    var dx = n.cx - CX, dy = n.cy - CY;
-    n.r = Math.sqrt(dx * dx + dy * dy) || 1;
-    n.th = Math.atan2(dy, dx);
+    n.nx = (n.cx - CX) / RX * FIT;
+    n.ny = (n.cy - CY) / RY * FIT;
     n.ph = i * 1.73;
     n.w = 0.16 + (i % 5) * 0.05;
-    n.amp = 4 + (i % 4) * 2;
+    n.amp = 3 + (i % 4) * 1.5;
   });
 
   function place(n, t) {
-    var th = n.th + t * ROT + (n.amp / n.r) * Math.cos(t * n.w * 0.6 + n.ph);
-    var r = n.r + n.amp * Math.sin(t * n.w + n.ph);
-    n.x = CX + Math.cos(th) * r;
-    n.y = CY + Math.sin(th) * r;
+    var phi = t * ROT, c = Math.cos(phi), s = Math.sin(phi);
+    var nx = n.nx + (n.amp / RX) * Math.sin(t * n.w + n.ph);
+    var ny = n.ny + (n.amp / RY) * Math.cos(t * n.w * 0.6 + n.ph);
+    n.x = CX + (nx * c - ny * s) * RX;
+    n.y = CY + (nx * s + ny * c) * RY;
   }
   function paint(t, frozen) {
     for (var i = 0; i < nodes.length; i++) {
@@ -951,9 +952,8 @@
       if (drag.node) selId = (selId === drag.node.id) ? null : drag.node.id;
       else selId = null;
     } else if (drag.node) {
-      var dx = drag.node.x - CX, dy = drag.node.y - CY;
-      drag.node.r = Math.sqrt(dx * dx + dy * dy) || 1;
-      drag.node.th = Math.atan2(dy, dx);
+      drag.node.nx = (drag.node.x - CX) / RX;
+      drag.node.ny = (drag.node.y - CY) / RY;
     }
     if (drag.node) drag.node.dragging = false;
     svg.classList.remove('grabbing');
